@@ -264,6 +264,42 @@ details.guide p{margin:0 0 14px}
 .site-footer a:hover{color:var(--ink);text-decoration:underline}
 .site-footer p{color:var(--muted);font-weight:700;font-size:13.5px;margin:4px 0}
 
+/* ---------- Feedback form ---------- */
+a.ghost-btn{text-decoration:none}
+.feedback-card{background:var(--card);border:2px solid var(--line);border-radius:20px;
+  padding:22px 24px;max-width:760px;box-shadow:0 5px 0 rgba(18,64,102,.12)}
+.feedback-card p{max-width:none}
+.fb-field{margin-bottom:16px}
+.fb-field label,.fb-field legend{display:block;font-family:"Fredoka",sans-serif;font-weight:600;
+  font-size:16.5px;margin-bottom:7px;color:var(--ink)}
+.fb-field .optional{font-family:"Nunito",sans-serif;font-weight:800;font-size:12.5px;color:var(--muted)}
+.fb-field input[type="text"],.fb-field select,.fb-field textarea{width:100%;font-family:inherit;
+  font-weight:700;font-size:16px;color:var(--ink);background:var(--card2);
+  border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.fb-field textarea{min-height:120px;resize:vertical;line-height:1.5}
+.fb-field input:focus,.fb-field select:focus,.fb-field textarea:focus{outline:3px solid var(--gold);
+  outline-offset:1px;border-color:var(--gold)}
+.fb-field textarea[aria-invalid="true"]{border-color:#d9534f}
+fieldset.fb-field{border:none;margin:0 0 16px;padding:0}
+.star-pick{display:flex;gap:2px}
+.star-pick label{margin:0;cursor:pointer;font-size:38px;line-height:1;color:var(--line);
+  padding:2px 4px;border-radius:10px;transition:color .12s,transform .12s}
+.star-pick label.on{color:var(--gold);text-shadow:0 2px 0 rgba(185,106,0,.35)}
+.star-pick label:hover{transform:scale(1.12)}
+.star-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.star-pick input:focus-visible + span{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.fb-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.fb-actions .big-btn{margin-top:0;font-size:18px;padding:13px 26px;min-height:52px}
+.fb-actions .ghost-btn{margin-top:0}
+.fb-error{color:#c0392b;font-weight:900;font-size:14.5px;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.fb-error{color:#ff9d94}}
+.fb-status{margin:16px 0 0;background:var(--card2);border:2px solid var(--teal);border-radius:14px;
+  padding:13px 16px;font-weight:800;font-size:15px;line-height:1.55}
+.fb-status[hidden]{display:none}
+.fb-note{color:var(--muted);font-weight:700;font-size:14px;margin:14px 0 0;line-height:1.55}
+@media (max-width:560px){.feedback-card{padding:16px}
+  .fb-actions .big-btn,.fb-actions .ghost-btn{width:100%;justify-content:center}}
+
 </style>
 </head>
 <body>
@@ -277,6 +313,7 @@ details.guide p{margin:0 0 14px}
       <a class="navlink" href="#levels">Levels</a>
       <a class="navlink" href="#faq">FAQ</a>
       <a class="navlink" href="#about">About Anurag</a>
+      <a class="navlink" href="#feedback">Feedback</a>
       <a class="navlink" href="#privacy">Privacy</a>
       <a class="navlink" href="#terms">Terms</a>
       <a class="navlink" href="#contact">Contact</a>
@@ -319,6 +356,7 @@ details.guide p{margin:0 0 14px}
             <button class="big-btn" id="playBtn">▶&nbsp; Play<span class="hide-sm">&nbsp;Level 1</span></button>
           </div>
         </div>
+        <div><a class="ghost-btn feedback-link" href="#feedback">💬 Give feedback</a></div>
         <div class="level-dots" id="startLevels" aria-label="Choose a level"></div>
         <div class="level-caption">10 levels, then endless twist levels — tap a number to jump in anywhere</div>
         <div class="how">
@@ -348,6 +386,7 @@ details.guide p{margin:0 0 14px}
         </div>
         <div class="twist-grid" id="winTwists"></div>
         <button class="ghost-btn" id="replayBtn">↻ Replay this level</button>
+        <a class="ghost-btn feedback-link" href="#feedback">💬 Give feedback</a>
       </div>
     </div>
   </div>
@@ -479,7 +518,8 @@ details.guide p{margin:0 0 14px}
       <p class="updated">Last updated: 31 December 2026</p>
       <p>River Hero is a free browser game operated by Anurag Dangle. This policy explains what information the game does and does not handle.</p>
       <h3>Information we collect</h3>
-      <p>The game itself collects <b>no personal information</b>. There are no accounts, no sign-up forms and no tracking of your gameplay. Your level progress, stars and score exist only in your browser's memory for the current visit and are gone when you close or refresh the page. We do not use cookies for the game itself, and we never ask for your name, email address, bank details or any other personal data in order to play.</p>
+      <p>The game itself collects <b>no personal information</b>. There are no accounts, no sign-up forms and no tracking of your gameplay. Your level progress, stars and score exist only in your browser's memory for the current visit and are gone when you close or refresh the page. We do not use cookies for the game itself, and we never ask for your email address, bank details or any other personal data in order to play.</p>
+      <p>The optional <a href="#feedback">feedback form</a> on this page does not send or store anything by itself: it only prepares your message so you can choose to post it as a public GitHub issue or copy it into an Instagram DM. Anything you include there (such as a name or handle) is shared only if you submit it on that service, under that service's own privacy policy.</p>
       <h3>Advertising and third-party cookies</h3>
       <p>To keep the game free, this site may in future show advertising served by Google (Google AdSense / H5 Games Ads). If and when ads are enabled, Google and its partners may use cookies — including the DoubleClick cookie — to serve ads based on your visits to this and other websites, and to measure ad performance. You can opt out of personalised advertising at any time via <a href="https://adssettings.google.com/" rel="noopener">Google Ads Settings</a>, and learn how Google uses data from sites that use its services in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google's partner-sites policy</a>. You can also block or delete cookies in your browser settings; the game will still play.</p>
       <p>Until advertising is enabled and this policy is updated to say so, no advertising cookies are set by this site and the marked ad spaces on the page are empty placeholders.</p>
@@ -507,9 +547,62 @@ details.guide p{margin:0 0 14px}
     </div>
   </section>
 
+  <section class="section" id="feedback" aria-labelledby="feedbackHeading">
+    <h2 id="feedbackHeading">Give feedback</h2>
+    <div class="feedback-card">
+      <p>Played a level or two? Tell Anurag how it felt — which jumps were fun, which were unfair, what twist you want next. Your feedback shapes the full game.</p>
+      <form id="feedbackForm" novalidate>
+        <div class="fb-field">
+          <label for="fbName">Your name or Instagram handle <span class="optional">(optional)</span></label>
+          <input type="text" id="fbName" name="name" autocomplete="name" maxlength="80" placeholder="e.g. Priya or @priya.plays">
+        </div>
+        <fieldset class="fb-field">
+          <legend>How would you rate River Hero? <span class="optional">(optional)</span></legend>
+          <div class="star-pick" id="fbStars">
+            <label><input type="radio" name="rating" value="1" aria-label="1 star"><span aria-hidden="true">★</span></label>
+            <label><input type="radio" name="rating" value="2" aria-label="2 stars"><span aria-hidden="true">★</span></label>
+            <label><input type="radio" name="rating" value="3" aria-label="3 stars"><span aria-hidden="true">★</span></label>
+            <label><input type="radio" name="rating" value="4" aria-label="4 stars"><span aria-hidden="true">★</span></label>
+            <label><input type="radio" name="rating" value="5" aria-label="5 stars"><span aria-hidden="true">★</span></label>
+          </div>
+        </fieldset>
+        <div class="fb-field">
+          <label for="fbLevel">How far did you get? <span class="optional">(optional)</span></label>
+          <select id="fbLevel" name="level">
+            <option value="">Select a level…</option>
+            <option value="Just started">Just started</option>
+            <option value="Level 1">Level 1 · The Rocky Crossing</option>
+            <option value="Level 2">Level 2 · Bouncy Moss Rocks</option>
+            <option value="Level 3">Level 3 · Crab Patrol</option>
+            <option value="Level 4">Level 4 · Paraglider Glide</option>
+            <option value="Level 5">Level 5 · Moon Gravity</option>
+            <option value="Level 6">Level 6 · Drifting Rocks</option>
+            <option value="Level 7">Level 7 · Rising River</option>
+            <option value="Level 8">Level 8 · Night Crossing</option>
+            <option value="Level 9">Level 9 · Mountain Wind</option>
+            <option value="Level 10">Level 10 · Beat the Sunset</option>
+            <option value="Endless twist mode">Endless twist mode</option>
+          </select>
+        </div>
+        <div class="fb-field">
+          <label for="fbMessage">Your feedback</label>
+          <textarea id="fbMessage" name="message" maxlength="4000" required
+            placeholder="What did you love? What felt too hard, too easy or buggy? Ideas for new twists?"></textarea>
+        </div>
+        <p class="fb-error" id="fbError" role="alert" hidden>Please write a little feedback first — even one line helps.</p>
+        <div class="fb-actions">
+          <button type="submit" class="big-btn">Send feedback</button>
+          <button type="button" class="ghost-btn" id="fbCopyBtn">Copy feedback</button>
+        </div>
+        <div class="fb-status" id="fbStatus" role="status" aria-live="polite" hidden></div>
+        <p class="fb-note">“Send feedback” opens a prefilled feedback post on GitHub in a new tab — just press <b>Submit</b> there to send it. No GitHub account? Tap <b>Copy feedback</b> and DM it to Anurag on Instagram at <a href="https://www.instagram.com/anrg_47/" rel="noopener">@anrg_47</a>.</p>
+      </form>
+    </div>
+  </section>
+
   <section class="section" id="contact" aria-labelledby="contactHeading">
     <h2 id="contactHeading">Contact</h2>
-    <p>Found a bug, have an idea for a twist, or just want to say you beat the sunset? The fastest way to reach Anurag is on Instagram: <a href="https://www.instagram.com/anrg_47/" rel="noopener">@anrg_47</a>. Tell him which level you reached and how many stars you earned — pilot feedback genuinely shapes the full game.</p>
+    <p>Found a bug, have an idea for a twist, or just want to say you beat the sunset? Use the <a href="#feedback">feedback form</a> above, or reach Anurag on Instagram: <a href="https://www.instagram.com/anrg_47/" rel="noopener">@anrg_47</a>. Tell him which level you reached and how many stars you earned — pilot feedback genuinely shapes the full game.</p>
     <p>For privacy questions, please mention "River Hero privacy" in your message so it is easy to spot.</p>
   </section>
 
@@ -522,6 +615,7 @@ details.guide p{margin:0 0 14px}
       <a href="#level-guide">Level guide</a>
       <a href="#faq">FAQ</a>
       <a href="#about">About Anurag</a>
+      <a href="#feedback">Feedback</a>
       <a href="#privacy">Privacy Policy</a>
       <a href="#terms">Terms of Use</a>
       <a href="#contact">Contact</a>
@@ -1662,6 +1756,108 @@ window.addEventListener("blur", function(){
   ["btnLeft","btnRight","btnJump"].forEach(function(id){ el(id).classList.remove("on"); });
 });
 canvas.addEventListener("touchmove", function(e){ e.preventDefault(); }, {passive:false});
+
+/* ============================== feedback form ============================== */
+/* Static site, no backend: submitting opens a prefilled GitHub issue in a new
+   tab for the player to confirm; copying is the no-GitHub fallback. */
+(function(){
+  var form = el("feedbackForm");
+  if (!form) return;
+  var nameEl = el("fbName"), levelEl = el("fbLevel"), msgEl = el("fbMessage");
+  var errorEl = el("fbError"), statusEl = el("fbStatus");
+  var starLabels = Array.prototype.slice.call(el("fbStars").querySelectorAll("label"));
+  var starInputs = Array.prototype.slice.call(el("fbStars").querySelectorAll("input"));
+
+  function rating(){
+    for (var i = 0; i < starInputs.length; i++) if (starInputs[i].checked) return +starInputs[i].value;
+    return 0;
+  }
+  function paintStars(n){
+    starLabels.forEach(function(l, i){ l.classList.toggle("on", i < n); });
+  }
+  starInputs.forEach(function(inp){
+    inp.addEventListener("change", function(){ paintStars(rating()); });
+  });
+  starLabels.forEach(function(l, i){
+    l.addEventListener("mouseenter", function(){ paintStars(i + 1); });
+    l.addEventListener("mouseleave", function(){ paintStars(rating()); });
+  });
+
+  /* Pre-fill "how far did you get" from this session's progress when the
+     player taps a Give feedback button in the game. */
+  Array.prototype.forEach.call(document.querySelectorAll(".feedback-link"), function(link){
+    link.addEventListener("click", function(){
+      if (levelEl.value) return;
+      if (campaignDone || mode === "endless") levelEl.value = "Endless twist mode";
+      else if (state !== "ready" || Object.keys(completed).length) levelEl.value = "Level " + level;
+    });
+  });
+
+  function feedbackText(){
+    var r = rating();
+    var stars = r ? "★★★★★".slice(0, r) + "☆☆☆☆☆".slice(0, 5 - r) + " (" + r + "/5)" : "Not rated";
+    var lines = ["River Hero feedback", ""];
+    lines.push("Rating: " + stars);
+    if (levelEl.value) lines.push("Reached: " + levelEl.value);
+    if (nameEl.value.trim()) lines.push("From: " + nameEl.value.trim());
+    lines.push("", msgEl.value.trim());
+    return lines.join("\n");
+  }
+  function valid(){
+    var ok = msgEl.value.trim().length > 0;
+    errorEl.hidden = ok;
+    msgEl.setAttribute("aria-invalid", ok ? "false" : "true");
+    if (!ok){ statusEl.hidden = true; msgEl.focus(); }
+    return ok;
+  }
+  msgEl.addEventListener("input", function(){
+    if (msgEl.value.trim()){ errorEl.hidden = true; msgEl.setAttribute("aria-invalid", "false"); }
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!valid()) return;
+    var r = rating();
+    var title = "River Hero feedback" + (r ? " — " + r + "/5 stars" : "") +
+                (levelEl.value ? " (" + levelEl.value + ")" : "");
+    var url = "https://github.com/anuragdangle/mountain-rush/issues/new" +
+      "?title=" + encodeURIComponent(title) +
+      "&body=" + encodeURIComponent(feedbackText());
+    var win = window.open(url, "_blank", "noopener");
+    statusEl.hidden = false;
+    statusEl.innerHTML = win
+      ? "🎉 <b>Thank you, hero!</b> Your feedback opened in a new GitHub tab — press <b>Submit</b> there to send it to Anurag."
+      : "🎉 <b>Thank you, hero!</b> Your browser blocked the new tab — " +
+        '<a href="' + url + '" target="_blank" rel="noopener">tap here to open your prefilled feedback</a>' +
+        " and press <b>Submit</b> there to send it to Anurag.";
+  });
+
+  el("fbCopyBtn").addEventListener("click", function(){
+    if (!valid()) return;
+    var text = feedbackText();
+    function done(){
+      statusEl.hidden = false;
+      statusEl.innerHTML = "📋 <b>Copied!</b> Now DM it to Anurag on Instagram at " +
+        '<a href="https://www.instagram.com/anrg_47/" rel="noopener">@anrg_47</a>. Thank you, hero!';
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (err){
+        statusEl.hidden = false;
+        statusEl.textContent = "Copy didn't work in this browser — select your feedback text above and copy it manually, then DM @anrg_47 on Instagram.";
+      }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  });
+})();
 
 /* ============================== main loop ============================== */
 var lastTs = 0;

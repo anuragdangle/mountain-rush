@@ -8,3 +8,5 @@ Daily changes to River Hero. One meaningful improvement per day.
 - Deployed to the browser so followers can play from a link
 - Made the site AdSense-review-ready: About, How to Play, Level Guide, FAQ, Privacy, Terms, Contact
 - Repository created with README and security policy
+
+- Added in-game feedback form (rating + message, submits as a GitHub issue)
