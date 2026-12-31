@@ -6,7 +6,7 @@ A browser game built by **Anurag Dangle** — Data cum AI Engineer (Databricks C
 
 ## What this is
 
-River Hero is my side project: a 10-level browser platformer where the hero — a cartoon version of me from my own photo — hops across river rocks, collects gems, and beats the sunset. After the 10-level campaign, endless "twist" levels unlock (Moon Gravity, Crab Patrol, Paraglider Glide, and more).
+River Hero is a game: a 10-level browser platformer where the hero — a cartoon version of me from my own photo — hops across river rocks, collects gems, and beats the sunset. After the 10-level campaign, endless "twist" levels unlock (Moon Gravity, Crab Patrol, Paraglider Glide, and more).
 
 This pilot is the first step toward a full-fledged endless runner for iOS and Android, in the style of Subway Surfers / Temple Run.
 
