@@ -519,7 +519,7 @@ fieldset.fb-field{border:none;margin:0 0 16px;padding:0}
       <p>River Hero is a free browser game operated by Anurag Dangle. This policy explains what information the game does and does not handle.</p>
       <h3>Information we collect</h3>
       <p>The game itself collects <b>no personal information</b>. There are no accounts, no sign-up forms and no tracking of your gameplay. Your level progress, stars and score exist only in your browser's memory for the current visit and are gone when you close or refresh the page. We do not use cookies for the game itself, and we never ask for your email address, bank details or any other personal data in order to play.</p>
-      <p>The optional <a href="#feedback">feedback form</a> on this page does not send or store anything by itself: it only prepares your message so you can choose to post it as a public GitHub issue or copy it into an Instagram DM. Anything you include there (such as a name or handle) is shared only if you submit it on that service, under that service's own privacy policy.</p>
+      <p>The optional <a href="#feedback">feedback form</a> on this page does not send or store anything by itself: it only prepares your message so you can choose to post it as a public GitHub issue or copy it into an Instagram DM. Anything you include there (such as your name, or “Anonymous” if you leave the name blank) is shared only if you submit it on that service, under that service's own privacy policy.</p>
       <h3>Advertising and third-party cookies</h3>
       <p>To keep the game free, this site may in future show advertising served by Google (Google AdSense / H5 Games Ads). If and when ads are enabled, Google and its partners may use cookies — including the DoubleClick cookie — to serve ads based on your visits to this and other websites, and to measure ad performance. You can opt out of personalised advertising at any time via <a href="https://adssettings.google.com/" rel="noopener">Google Ads Settings</a>, and learn how Google uses data from sites that use its services in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google's partner-sites policy</a>. You can also block or delete cookies in your browser settings; the game will still play.</p>
       <p>Until advertising is enabled and this policy is updated to say so, no advertising cookies are set by this site and the marked ad spaces on the page are empty placeholders.</p>
@@ -550,11 +550,11 @@ fieldset.fb-field{border:none;margin:0 0 16px;padding:0}
   <section class="section" id="feedback" aria-labelledby="feedbackHeading">
     <h2 id="feedbackHeading">Give feedback</h2>
     <div class="feedback-card">
-      <p>Played a level or two? Tell Anurag how it felt — which jumps were fun, which were unfair, what twist you want next. Your feedback shapes the full game.</p>
+      <p>Played a level or two? Tell Anurag how it felt — which jumps were fun, which were unfair, what twist you want next. Your feedback shapes the full game. Just write your name — or leave it blank to post as Anonymous. No login needed.</p>
       <form id="feedbackForm" novalidate>
         <div class="fb-field">
-          <label for="fbName">Your name or Instagram handle <span class="optional">(optional)</span></label>
-          <input type="text" id="fbName" name="name" autocomplete="name" maxlength="80" placeholder="e.g. Priya or @priya.plays">
+          <label for="fbName">Your name <span class="optional">(optional)</span></label>
+          <input type="text" id="fbName" name="name" autocomplete="name" maxlength="80" placeholder="Leave blank to post as Anonymous">
         </div>
         <fieldset class="fb-field">
           <legend>How would you rate River Hero? <span class="optional">(optional)</span></legend>
@@ -1793,13 +1793,20 @@ canvas.addEventListener("touchmove", function(e){ e.preventDefault(); }, {passiv
     });
   });
 
+  function displayName(){
+    return nameEl.value.trim() || "Anonymous";
+  }
+  function escapeHtml(s){
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
   function feedbackText(){
     var r = rating();
     var stars = r ? "★★★★★".slice(0, r) + "☆☆☆☆☆".slice(0, 5 - r) + " (" + r + "/5)" : "Not rated";
     var lines = ["River Hero feedback", ""];
+    lines.push("From: " + displayName());
     lines.push("Rating: " + stars);
     if (levelEl.value) lines.push("Reached: " + levelEl.value);
-    if (nameEl.value.trim()) lines.push("From: " + nameEl.value.trim());
     lines.push("", msgEl.value.trim());
     return lines.join("\n");
   }
@@ -1818,7 +1825,7 @@ canvas.addEventListener("touchmove", function(e){ e.preventDefault(); }, {passiv
     e.preventDefault();
     if (!valid()) return;
     var r = rating();
-    var title = "River Hero feedback" + (r ? " — " + r + "/5 stars" : "") +
+    var title = "River Hero feedback from " + displayName() + (r ? " — " + r + "/5 stars" : "") +
                 (levelEl.value ? " (" + levelEl.value + ")" : "");
     var url = "https://github.com/anuragdangle/mountain-rush/issues/new" +
       "?title=" + encodeURIComponent(title) +
@@ -1826,8 +1833,8 @@ canvas.addEventListener("touchmove", function(e){ e.preventDefault(); }, {passiv
     var win = window.open(url, "_blank", "noopener");
     statusEl.hidden = false;
     statusEl.innerHTML = win
-      ? "🎉 <b>Thank you, hero!</b> Your feedback opened in a new GitHub tab — press <b>Submit</b> there to send it to Anurag."
-      : "🎉 <b>Thank you, hero!</b> Your browser blocked the new tab — " +
+      ? "🎉 <b>Thank you, " + escapeHtml(displayName()) + "!</b> Your feedback opened in a new GitHub tab — press <b>Submit</b> there to send it to Anurag."
+      : "🎉 <b>Thank you, " + escapeHtml(displayName()) + "!</b> Your browser blocked the new tab — " +
         '<a href="' + url + '" target="_blank" rel="noopener">tap here to open your prefilled feedback</a>' +
         " and press <b>Submit</b> there to send it to Anurag.";
   });
@@ -1838,7 +1845,8 @@ canvas.addEventListener("touchmove", function(e){ e.preventDefault(); }, {passiv
     function done(){
       statusEl.hidden = false;
       statusEl.innerHTML = "📋 <b>Copied!</b> Now DM it to Anurag on Instagram at " +
-        '<a href="https://www.instagram.com/anrg_47/" rel="noopener">@anrg_47</a>. Thank you, hero!';
+        '<a href="https://www.instagram.com/anrg_47/" rel="noopener">@anrg_47</a>. Thank you, ' +
+        escapeHtml(displayName()) + "!";
     }
     function fallback(){
       var ta = document.createElement("textarea");
