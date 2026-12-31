@@ -10,3 +10,4 @@ Daily changes to River Hero. One meaningful improvement per day.
 - Repository created with README and security policy
 
 - Added in-game feedback form (rating + message, submits as a GitHub issue)
+
