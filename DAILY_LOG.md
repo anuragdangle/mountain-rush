@@ -2,3 +2,4 @@
 
 One update every day, on autopilot via GitHub Actions.
 
+- 2027-01-01 — Daily update: new twist idea for River Hero.
