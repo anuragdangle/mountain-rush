@@ -2,7 +2,7 @@
 
 A browser game built by **Anurag Dangle** — Data cum AI Engineer (Databricks Certified, 3x Azure Certified; PySpark, SQL, Python, Azure Data Factory).
 
-**Play:** https://solid-chipmunk-04.beacon.host/ (pilot link)
+**Play:** https://striped-caribou-32.beacon.host/ (pilot link)
 
 ## What this is
 
@@ -41,6 +41,7 @@ This pilot is the first step toward a full-fledged endless runner for iOS and An
 
 - [x] Pilot: 10 levels + endless twists, playable in browser
 - [ ] Own domain + Google AdSense / H5 Games Ads
+- [x] Player stats on-device (attempts, completions, best time, gems per level)
 - [ ] Player analytics (completion rate per level, retention)
 - [ ] Endless runner prototype (3-lane, swipe controls)
 - [ ] iOS / Android release with AdMob

@@ -297,6 +297,47 @@ fieldset.fb-field{border:none;margin:0 0 16px;padding:0}
   padding:13px 16px;font-weight:800;font-size:15px;line-height:1.55}
 .fb-status[hidden]{display:none}
 .fb-note{color:var(--muted);font-weight:700;font-size:14px;margin:14px 0 0;line-height:1.55}
+/* ---------- Your Stats ---------- */
+.record-banner{margin:12px auto 0;max-width:520px;background:linear-gradient(180deg,#fff3d6,#ffe3a3);
+  border:3px solid var(--gold);color:#6b4400;border-radius:16px;padding:11px 16px;
+  font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px;line-height:1.35}
+.record-banner[hidden]{display:none}
+@media (prefers-color-scheme:dark){.record-banner{background:#4a3808;color:#ffe3a3}}
+.start-totals{margin-top:14px}
+.start-totals .stats{margin-top:0}
+.stats-note{font-size:13px !important;margin-top:8px !important}
+#statsOverlay{z-index:12}
+#statsOverlay .panel{text-align:left;width:min(720px,100%)}
+#statsOverlay h2{text-align:center}
+#statsOverlay .stats{margin-top:14px}
+.stats-table-wrap{margin-top:16px;border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.stats-table{width:100%;border-collapse:collapse;font-weight:700;font-size:14.5px;background:var(--card)}
+.stats-table th,.stats-table td{padding:9px 10px;border-bottom:2px solid var(--line);text-align:right;white-space:nowrap}
+.stats-table th{background:var(--card2);font-family:"Fredoka",sans-serif;font-weight:600;font-size:13px}
+.stats-table th:first-child,.stats-table td:first-child{text-align:left;white-space:normal}
+.stats-table tr:last-child td{border-bottom:none}
+.stats-table .done-mark{color:var(--teal);font-weight:900}
+.stats-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.stats-actions .ghost-btn{margin-top:0}
+.danger-btn{border-color:#e5a09c !important;color:#b3261e !important}
+@media (prefers-color-scheme:dark){.danger-btn{color:#ff9d94 !important;border-color:#7a3a36 !important}}
+.reset-confirm{margin-top:14px;border:3px solid #e5a09c;border-radius:16px;padding:14px 16px;text-align:center;background:var(--card2)}
+.reset-confirm[hidden]{display:none}
+.reset-confirm p{margin:0 auto !important}
+.reset-confirm .stats-actions{margin-top:12px}
+.reset-yes{background:linear-gradient(180deg,#e0524d,#c0392b) !important;box-shadow:0 6px 0 #7e241c !important}
+.stats-status{margin-top:14px !important;text-align:center}
+.stats-status[hidden]{display:none}
+.level-card .card-meta{margin-top:7px;color:var(--muted);font-weight:800;font-size:12.5px;line-height:1.45}
+.level-card .card-meta .done-mark{color:var(--teal)}
+button.navlink{background:none;border:2px solid transparent;cursor:pointer;font-family:inherit}
+@media (max-width:560px){
+  .stats-table{font-size:12.5px}
+  .stats-table th,.stats-table td{padding:7px 6px}
+  .stats-table th{font-size:11.5px}
+  .record-banner{font-size:16px;padding:9px 12px}
+  .stats-actions .ghost-btn{width:100%;justify-content:center}
+}
 @media (max-width:560px){.feedback-card{padding:16px}
   .fb-actions .big-btn,.fb-actions .ghost-btn{width:100%;justify-content:center}}
 
@@ -311,6 +352,7 @@ fieldset.fb-field{border:none;margin:0 0 16px;padding:0}
       <a class="navlink" href="#about-game">About the game</a>
       <a class="navlink" href="#how-to-play">How to play</a>
       <a class="navlink" href="#levels">Levels</a>
+      <button type="button" class="navlink" id="navStatsBtn">Your Stats</button>
       <a class="navlink" href="#faq">FAQ</a>
       <a class="navlink" href="#about">About Anurag</a>
       <a class="navlink" href="#feedback">Feedback</a>
@@ -324,6 +366,7 @@ fieldset.fb-field{border:none;margin:0 0 16px;padding:0}
     <span class="pill" aria-label="Gems collected"><span class="gem">◆</span><span id="gemCount">0 / 0</span></span>
     <span class="pill" aria-label="Score">★ <span id="scoreCount">0</span></span>
     <span class="pill" aria-label="Time">⏱ <span id="clock">0:00</span></span>
+    <button class="icon-btn" id="statsBtn" aria-label="Open your stats">📊</button>
     <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">🔊</button>
     <button class="icon-btn" id="restartBtn" aria-label="Restart level">↻</button>
   </div>
@@ -356,7 +399,18 @@ fieldset.fb-field{border:none;margin:0 0 16px;padding:0}
             <button class="big-btn" id="playBtn">▶&nbsp; Play<span class="hide-sm">&nbsp;Level 1</span></button>
           </div>
         </div>
-        <div><a class="ghost-btn feedback-link" href="#feedback">💬 Give feedback</a></div>
+        <div class="start-totals" aria-label="Your saved totals">
+          <div class="stats">
+            <div><b id="startLevelsDone">0 / 10</b><small>Levels done</small></div>
+            <div><b id="startGems">0</b><small>Gems collected</small></div>
+            <div><b id="startAttempts">0</b><small>Attempts</small></div>
+          </div>
+          <p class="stats-note">Stats are saved only on this device.</p>
+        </div>
+        <div>
+          <button class="ghost-btn" id="startStatsBtn">📊 Your Stats</button>
+          <a class="ghost-btn feedback-link" href="#feedback">💬 Give feedback</a>
+        </div>
         <div class="level-dots" id="startLevels" aria-label="Choose a level"></div>
         <div class="level-caption">10 levels, then endless twist levels — tap a number to jump in anywhere</div>
         <div class="how">
@@ -376,6 +430,7 @@ fieldset.fb-field{border:none;margin:0 0 16px;padding:0}
           <div><b id="statSplash">0</b><small>Splashes</small></div>
           <div><b id="statScore">0</b><small>Score</small></div>
         </div>
+        <p class="record-banner" id="recordBanner" role="status" hidden></p>
         <p id="winSub">Nice crossing, hero!</p>
         <div><button class="big-btn" id="nextBtn">▶ Next level</button></div>
         <!-- AD SLOT (between levels): after AdSense H5 Games Ads approval, the interstitial
@@ -387,6 +442,37 @@ fieldset.fb-field{border:none;margin:0 0 16px;padding:0}
         <div class="twist-grid" id="winTwists"></div>
         <button class="ghost-btn" id="replayBtn">↻ Replay this level</button>
         <a class="ghost-btn feedback-link" href="#feedback">💬 Give feedback</a>
+      </div>
+    </div>
+    <div class="overlay" id="statsOverlay" hidden>
+      <div class="panel" role="dialog" aria-modal="true" aria-labelledby="statsHeading">
+        <h2 id="statsHeading" tabindex="-1">📊 Your Stats</h2>
+        <p style="text-align:center">Attempts, completions, best times and gems for every level. Stats stay on this device — no login, nothing is sent anywhere.</p>
+        <div class="stats" aria-label="Your totals">
+          <div><b id="totalLevelsDone">0 / 10</b><small>Levels done</small></div>
+          <div><b id="totalCompletions">0</b><small>Completions</small></div>
+          <div><b id="totalGems">0</b><small>Gems collected</small></div>
+          <div><b id="totalAttempts">0</b><small>Attempts</small></div>
+        </div>
+        <div class="stats-table-wrap">
+          <table class="stats-table">
+            <caption class="stats-note" style="caption-side:top;text-align:left;padding:10px 12px">Per-level record on this device</caption>
+            <thead><tr><th scope="col">Level</th><th scope="col" aria-label="Attempts">Tries</th><th scope="col" aria-label="Completions">Done</th><th scope="col" aria-label="Best time">Best</th><th scope="col">Gems</th></tr></thead>
+            <tbody id="statsBody"></tbody>
+          </table>
+        </div>
+        <p class="stats-status" id="statsStatus" role="status" aria-live="polite" hidden></p>
+        <div class="reset-confirm" id="resetConfirm" hidden>
+          <p><b>Reset all stats on this device?</b><br>Attempts, best times, gems and completed levels will be cleared. This cannot be undone.</p>
+          <div class="stats-actions">
+            <button class="big-btn reset-yes" id="resetYesBtn" style="margin-top:0;font-size:17px;padding:12px 24px;min-height:50px">Yes, reset stats</button>
+            <button class="ghost-btn" id="resetCancelBtn">Cancel</button>
+          </div>
+        </div>
+        <div class="stats-actions">
+          <button class="ghost-btn" id="statsCloseBtn">✕ Close stats</button>
+          <button class="ghost-btn danger-btn" id="resetStatsBtn">Reset stats</button>
+        </div>
       </div>
     </div>
   </div>
@@ -457,7 +543,7 @@ fieldset.fb-field{border:none;margin:0 0 16px;padding:0}
 
 <section class="section" id="level-guide" aria-labelledby="guideHeading">
     <h2 id="guideHeading">Level guide: all 10 crossings</h2>
-    <p>Every level is hand-tuned — the gaps widen, the rocks shrink and the river gets moodier as you go. You can replay any level at any time from the level map above; stars you earn are kept for the session, so going back for a perfect crossing is always an option.</p>
+    <p>Every level is hand-tuned — the gaps widen, the rocks shrink and the river gets moodier as you go. You can replay any level at any time from the level map above; stars and best times you earn are saved on this device (see Your Stats), so going back for a perfect crossing is always an option.</p>
     <details class="guide"><summary>Level 1 · The Rocky Crossing</summary>
       <p>The gentle introduction: seven wide rocks, short hops, no enemies. Use it to learn how far a held jump carries you and to practise landing in the middle of a rock rather than on its edge. A three-star run here is very doable on your first try.</p></details>
     <details class="guide"><summary>Level 2 · Bouncy Moss Rocks</summary>
@@ -491,7 +577,7 @@ fieldset.fb-field{border:none;margin:0 0 16px;padding:0}
     <details class="guide"><summary>How do I earn three stars?</summary>
       <p>One star for reaching the flag, one for collecting at least 65% of the level's gems, and one for finishing without a single splash or crab pinch. You can replay any level from the level map to improve your stars.</p></details>
     <details class="guide"><summary>Is my progress saved?</summary>
-      <p>Progress, stars and score are kept for your current visit only. Refreshing or closing the page starts a fresh session — there are no accounts and nothing is stored about you. See the <a href="#privacy">Privacy Policy</a> for details.</p></details>
+      <p>Your score is for the current visit, but Your Stats — attempts, completions, best times, gems and stars per level — are saved in your browser on this device only, so they are still there when you come back. There are no accounts and nothing is sent anywhere; use Reset stats in the Your Stats panel to clear them. See the <a href="#privacy">Privacy Policy</a> for details.</p></details>
     <details class="guide"><summary>Who is the hero?</summary>
       <p>The hero is Anurag himself, drawn from his photo on a rocky riverbank — denim shirt, sunglasses, neck gaiter and hiking boots included. Read more in <a href="#about">About Anurag</a>.</p></details>
     <details class="guide"><summary>Will there be a bigger version?</summary>
@@ -515,10 +601,10 @@ fieldset.fb-field{border:none;margin:0 0 16px;padding:0}
   <section class="section" id="privacy" aria-labelledby="privacyHeading">
     <div class="policy">
       <h2 id="privacyHeading">Privacy Policy</h2>
-      <p class="updated">Last updated: 31 December 2026</p>
+      <p class="updated">Last updated: 1 January 2027</p>
       <p>River Hero is a free browser game operated by Anurag Dangle. This policy explains what information the game does and does not handle.</p>
       <h3>Information we collect</h3>
-      <p>The game itself collects <b>no personal information</b>. There are no accounts, no sign-up forms and no tracking of your gameplay. Your level progress, stars and score exist only in your browser's memory for the current visit and are gone when you close or refresh the page. We do not use cookies for the game itself, and we never ask for your email address, bank details or any other personal data in order to play.</p>
+      <p>The game itself collects <b>no personal information</b>. There are no accounts, no sign-up forms and no tracking of your gameplay. Your score exists only in your browser's memory for the current visit. Your Stats (attempts, completions, best times, gems collected and stars per level) are saved in your browser's local storage on your own device only, so you can see your records when you return; they are never sent to us or anyone else, and you can clear them any time with Reset stats in the Your Stats panel or by clearing your browser site data. We do not use cookies for the game itself, and we never ask for your email address, bank details or any other personal data in order to play.</p>
       <p>The optional <a href="#feedback">feedback form</a> on this page does not send or store anything by itself: it only prepares your message so you can choose to post it as a public GitHub issue or copy it into an Instagram DM. Anything you include there (such as your name, or “Anonymous” if you leave the name blank) is shared only if you submit it on that service, under that service's own privacy policy.</p>
       <h3>Advertising and third-party cookies</h3>
       <p>To keep the game free, this site may in future show advertising served by Google (Google AdSense / H5 Games Ads). If and when ads are enabled, Google and its partners may use cookies — including the DoubleClick cookie — to serve ads based on your visits to this and other websites, and to measure ad performance. You can opt out of personalised advertising at any time via <a href="https://adssettings.google.com/" rel="noopener">Google Ads Settings</a>, and learn how Google uses data from sites that use its services in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google's partner-sites policy</a>. You can also block or delete cookies in your browser settings; the game will still play.</p>
@@ -541,7 +627,7 @@ fieldset.fb-field{border:none;margin:0 0 16px;padding:0}
         <li><b>Free to play.</b> The game is provided free of charge for personal entertainment. You may share the link to this page with anyone.</li>
         <li><b>Ownership.</b> The game, its artwork, character and code belong to Anurag Dangle. Please do not copy, re-host or sell the game or its assets without permission.</li>
         <li><b>Fair play.</b> Play the game as intended. Automated play, or interacting with any advertising other than out of genuine interest, is not permitted.</li>
-        <li><b>Provided as-is.</b> The game is offered without warranties of any kind. We aim to keep it working on modern browsers but cannot guarantee uninterrupted availability, and progress is session-only as described in the Privacy Policy.</li>
+        <li><b>Provided as-is.</b> The game is offered without warranties of any kind. We aim to keep it working on modern browsers but cannot guarantee uninterrupted availability, and stats are saved only on your device as described in the Privacy Policy.</li>
         <li><b>Changes.</b> Levels, features and these terms may change as the game grows; the current version on this page is the one that applies.</li>
       </ul>
     </div>
@@ -702,6 +788,69 @@ var flagX = 0, flagTop = 438, worldW = 2600, parTime = 30;
 var camX = 0, shake = 0, elapsed = 0, splashes = 0, score = 0, gemsGot = 0;
 var floodT = 0, fishT = 0, winTimer = -1, bannerTimer = null;
 var soundOn = true, audioCtx = null;
+var statsOpen = false, statsReturnFocus = null;
+
+/* ============================== your stats (this device only) ============================== */
+/* Saved in localStorage on the player's device. No login, no database,
+   nothing is sent anywhere. Shape:
+   { levels: { "1": {attempts, completions, bestTime, gems, bestStars}, ...,
+               "endless": {...} } } */
+var STATS_KEY = "riverHeroStatsV1";
+function emptyLevelStats(){ return {attempts:0, completions:0, bestTime:null, gems:0, bestStars:0}; }
+function loadStats(){
+  var out = {levels:{}};
+  try{
+    var raw = window.localStorage.getItem(STATS_KEY);
+    if (raw){
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.levels && typeof parsed.levels === "object"){
+        Object.keys(parsed.levels).forEach(function(k){
+          var v = parsed.levels[k] || {}, e = emptyLevelStats();
+          e.attempts = Math.max(0, Math.floor(+v.attempts) || 0);
+          e.completions = Math.max(0, Math.floor(+v.completions) || 0);
+          e.gems = Math.max(0, Math.floor(+v.gems) || 0);
+          e.bestStars = Math.max(0, Math.min(3, Math.floor(+v.bestStars) || 0));
+          e.bestTime = (typeof v.bestTime === "number" && isFinite(v.bestTime) && v.bestTime > 0) ? v.bestTime : null;
+          out.levels[k] = e;
+        });
+      }
+    }
+  }catch(e){}
+  return out;
+}
+var playerStats = loadStats();
+function saveStats(){
+  try{ window.localStorage.setItem(STATS_KEY, JSON.stringify(playerStats)); }catch(e){}
+}
+function statsKey(){ return mode === "endless" ? "endless" : String(level); }
+function levelStats(key){
+  if (!playerStats.levels[key]) playerStats.levels[key] = emptyLevelStats();
+  return playerStats.levels[key];
+}
+function peekStats(key){ return playerStats.levels[key] || emptyLevelStats(); }
+function statsTotals(){
+  var t = {levelsDone:0, completions:0, gems:0, attempts:0};
+  for (var n = 1; n <= 10; n++){
+    var s = peekStats(String(n));
+    if (s.completions > 0) t.levelsDone++;
+    t.completions += s.completions; t.gems += s.gems; t.attempts += s.attempts;
+  }
+  var e = peekStats("endless");
+  t.completions += e.completions; t.gems += e.gems; t.attempts += e.attempts;
+  return t;
+}
+function fmtBest(s){
+  if (s === null || s === undefined) return "—";
+  var m = Math.floor(s / 60), sec = s - m * 60;
+  return m + ":" + (sec < 10 ? "0" : "") + sec.toFixed(1);
+}
+/* restore stars / endless unlock from saved stats */
+for (var _sn = 1; _sn <= 10; _sn++){
+  var _ss = peekStats(String(_sn));
+  if (_ss.bestStars > 0) completed[_sn] = _ss.bestStars;
+  else if (_ss.completions > 0) completed[_sn] = 1;
+}
+if (peekStats("10").completions > 0) campaignDone = true;
 
 var P = { x:60, y:340, w:40, h:84, vx:0, vy:0, face:1, grounded:false, ground:null,
           coyote:0, buffer:0, jumps:0, squash:0, tilt:0, respawnX:60, respawnY:340,
@@ -867,6 +1016,7 @@ function respawn(splashed){
 }
 
 function update(dt, t){
+  if (statsOpen) return; /* game pauses while Your Stats is open */
   /* moving / crumbling platforms */
   platforms.forEach(function(pl){
     var ox = pl.x, oy = pl.y;
@@ -896,7 +1046,9 @@ function update(dt, t){
   if (twist === "flood") floodT += dt;
   if (twist === "race" && elapsed > parTime + 14){
     showBanner("🌇 The sun set! <b>Try again, hero.</b>");
-    genLevel(); return;
+    genLevel();
+    levelStats(statsKey()).attempts++; saveStats(); renderStats();
+    return;
   }
   P.invuln = Math.max(0, P.invuln - dt);
   P.coyote -= dt; P.buffer -= dt;
@@ -1007,6 +1159,7 @@ function update(dt, t){
     }
     if (Math.abs(g.x - cx) < 42 && Math.abs(g.y - cy) < 58){
       g.got = true; gemsGot++; score += 100;
+      levelStats(statsKey()).gems++; saveStats();
       burst(g.x, g.y, 14, ["#19c2b8","#a7f3ea","#ffffff"], 140, .5, 120, 4);
       sfx.gem(); updateHUD();
     }
@@ -1587,19 +1740,29 @@ function renderLevelMap(){
     var isCurrent = mode === "campaign" && level === n;
     var card = document.createElement("button");
     card.className = "level-card" + (isCurrent ? " current" : "");
+    var ls = peekStats(String(n));
+    var meta = ls.completions > 0
+      ? '<span class="done-mark">✓ Completed</span> · Best ' + fmtBest(ls.bestTime) +
+        "<br>" + ls.attempts + (ls.attempts === 1 ? " attempt" : " attempts") + " · ◆ " + ls.gems + " gems"
+      : ls.attempts > 0
+        ? "Not completed yet · " + ls.attempts + (ls.attempts === 1 ? " attempt" : " attempts") + " · ◆ " + ls.gems + " gems"
+        : "Not played yet";
     card.setAttribute("aria-label", "Play Level " + n + " of 10: " + cfg.name +
-      (completed[n] ? " (" + completed[n] + " of 3 stars)" : ""));
+      (completed[n] ? " (" + completed[n] + " of 3 stars)" : "") +
+      (ls.completions > 0 ? ". Completed, best time " + fmtBest(ls.bestTime) : ls.attempts > 0 ? ". Not completed yet, " + ls.attempts + " attempts" : ". Not played yet"));
     card.innerHTML =
       '<span class="num" style="background:' + color + '">' + n + "</span>" +
       "<h3>" + cfg.name + "</h3><p>" + cfg.tag + "</p>" +
-      '<div class="card-stars">' + starsHTML(completed[n] || 0) + "</div>";
+      '<div class="card-stars">' + starsHTML(completed[n] || 0) + "</div>" +
+      '<div class="card-meta">' + meta + "</div>";
     card.addEventListener("click", function(){ startCampaignLevel(n); });
     grid.appendChild(card);
 
     var dot = document.createElement("button");
     dot.textContent = n;
     dot.className = (completed[n] ? "done" : "") + (isCurrent ? " current" : "");
-    dot.setAttribute("aria-label", "Play Level " + n + ": " + cfg.name);
+    dot.setAttribute("aria-label", "Play Level " + n + ": " + cfg.name +
+      (ls.completions > 0 ? " (completed, best time " + fmtBest(ls.bestTime) + ")" : ""));
     dot.addEventListener("click", function(){ startCampaignLevel(n); });
     dots.appendChild(dot);
   });
@@ -1618,12 +1781,54 @@ function renderTwists(){
   renderLevelMap();
 }
 
+function renderStats(){
+  var t = statsTotals();
+  el("startLevelsDone").textContent = t.levelsDone + " / 10";
+  el("startGems").textContent = t.gems;
+  el("startAttempts").textContent = t.attempts;
+  el("totalLevelsDone").textContent = t.levelsDone + " / 10";
+  el("totalCompletions").textContent = t.completions;
+  el("totalGems").textContent = t.gems;
+  el("totalAttempts").textContent = t.attempts;
+  var body = el("statsBody"); body.innerHTML = "";
+  function row(label, s){
+    var tr = document.createElement("tr");
+    var done = s.completions > 0
+      ? '<span class="done-mark">✓ ' + s.completions + "</span>" : "—";
+    tr.innerHTML = "<td>" + label + "</td><td>" + s.attempts + "</td><td>" + done +
+      "</td><td>" + fmtBest(s.bestTime) + "</td><td>◆ " + s.gems + "</td>";
+    body.appendChild(tr);
+  }
+  CAMPAIGN.forEach(function(cfg, idx){
+    row((idx + 1) + " · " + cfg.name, peekStats(String(idx + 1)));
+  });
+  row("Endless twist levels", peekStats("endless"));
+}
+function openStats(){
+  statsReturnFocus = document.activeElement;
+  renderStats();
+  el("resetConfirm").hidden = true;
+  el("statsStatus").hidden = true;
+  el("statsOverlay").hidden = false;
+  statsOpen = true;
+  el("statsHeading").focus();
+}
+function closeStats(){
+  var wasOpen = statsOpen;
+  el("statsOverlay").hidden = true;
+  el("resetConfirm").hidden = true;
+  statsOpen = false;
+  if (wasOpen && statsReturnFocus && statsReturnFocus.focus) statsReturnFocus.focus();
+  statsReturnFocus = null;
+}
 function syncControls(){
   el("controls").style.display = state === "playing" ? "flex" : "none";
 }
 function startLevel(){
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  closeStats();
   genLevel();
+  levelStats(statsKey()).attempts++; saveStats(); renderStats();
   state = "playing";
   syncControls();
   el("startOverlay").hidden = true;
@@ -1667,6 +1872,23 @@ function winLevel(){
     completed[level] = Math.max(completed[level] || 0, stars);
     if (isFinale) campaignDone = true;
   }
+  var ws = levelStats(statsKey());
+  var prevBest = ws.bestTime;
+  var isRecord = prevBest === null || elapsed < prevBest;
+  ws.completions++;
+  if (isRecord) ws.bestTime = Math.round(elapsed * 10) / 10;
+  if (mode === "campaign") ws.bestStars = Math.max(ws.bestStars, stars);
+  saveStats(); renderStats();
+  var rb = el("recordBanner");
+  if (isRecord){
+    rb.hidden = false;
+    rb.textContent = prevBest === null
+      ? "🏆 First completion! Best time: " + fmtBest(ws.bestTime)
+      : "🏆 New best time! " + fmtBest(ws.bestTime) + " (was " + fmtBest(prevBest) + ")";
+  } else {
+    rb.hidden = false;
+    rb.textContent = "⏱ Best time: " + fmtBest(prevBest) + " — beat it next run, hero!";
+  }
   el("winTitle").textContent = isFinale ? "Campaign complete! 🏆"
     : mode === "endless" ? "Endless " + endlessCount + " clear! 🎉"
     : "Level " + level + " of 10 clear! 🎉";
@@ -1702,6 +1924,39 @@ el("restartBtn").addEventListener("click", function(){
   if (state === "ready") return;
   startLevel();
 });
+el("statsBtn").addEventListener("click", openStats);
+el("startStatsBtn").addEventListener("click", openStats);
+el("navStatsBtn").addEventListener("click", function(){
+  openStats();
+  stage.scrollIntoView({behavior:"smooth", block:"center"});
+});
+el("statsCloseBtn").addEventListener("click", closeStats);
+el("statsOverlay").addEventListener("click", function(e){
+  if (e.target === el("statsOverlay")) closeStats();
+});
+window.addEventListener("keydown", function(e){
+  if (statsOpen && e.code === "Escape"){ e.preventDefault(); closeStats(); }
+});
+el("resetStatsBtn").addEventListener("click", function(){
+  el("statsStatus").hidden = true;
+  el("resetConfirm").hidden = false;
+  el("resetCancelBtn").focus();
+});
+el("resetCancelBtn").addEventListener("click", function(){
+  el("resetConfirm").hidden = true;
+  el("resetStatsBtn").focus();
+});
+el("resetYesBtn").addEventListener("click", function(){
+  playerStats = {levels:{}};
+  try{ window.localStorage.removeItem(STATS_KEY); }catch(e){}
+  completed = {}; campaignDone = false;
+  el("resetConfirm").hidden = true;
+  renderStats(); renderTwists(); updateHUD();
+  var st = el("statsStatus");
+  st.hidden = false;
+  st.textContent = "Stats reset — a fresh river awaits, hero.";
+  el("statsCloseBtn").focus();
+});
 el("soundBtn").addEventListener("click", function(){
   soundOn = !soundOn;
   el("soundBtn").textContent = soundOn ? "🔊" : "🔇";
@@ -1727,6 +1982,7 @@ bindButton("btnJump",  function(){ if (!input.jumpHeld) pressJump(); input.jumpH
 
 var keyMap = { ArrowLeft:"left", KeyA:"left", ArrowRight:"right", KeyD:"right" };
 window.addEventListener("keydown", function(e){
+  if (statsOpen) return;
   var t = e.target;
   if (t && t.closest && t.closest("a,button,summary,input,textarea,select,[contenteditable]")) return;
   if (state !== "playing" && state !== "ready") return;
@@ -1885,6 +2141,7 @@ resize();
 genLevel();
 state = "ready";
 syncControls();
+renderStats();
 renderTwists();
 updateHUD();
 requestAnimationFrame(frame);
